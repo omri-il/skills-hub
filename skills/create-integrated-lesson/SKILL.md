@@ -377,11 +377,18 @@ function render() {
 }
 // טקסט עברי עם נוסחה: כל קטע של נוסחה או מספר נשאר משמאל לימין
 const LTR = /(?:[A-Za-z0-9α-ω√π]|\((?=[A-Za-z0-9α-ω√π]))(?:[A-Za-z0-9α-ω√π²³·=+\-*/()≈°ₐ' ]|\.(?=[0-9])|,(?= [A-Za-zα-ω]ₐ? ?=))*[A-Za-z0-9α-ω²³)°πₐ]|[A-Za-z0-9α-ωπ]/g;
+// סוגר שבן הזוג שלו בטקסט העברי, כמו "(מכפלת ... 12π)", לא נכנס לנוסחה: חותכים את הנוסחה סביבו
+function runs(s) { const out = [];
+  for (const m of s.matchAll(LTR)) { const a = m.index, z = a + m[0].length, st = [], cut = [];
+    for (let k = a; k < z; k++) if (s[k] === '(') st.push(k); else if (s[k] === ')') { if (st.length) st.pop(); else cut.push(k); }
+    let b = a; for (const c of [...cut, ...st].sort((x, y) => x - y).concat(z)) { const p = s.slice(b, c);
+      if (/[A-Za-z0-9α-ω√π]/.test(p)) out.push([b + p.length - p.trimStart().length, b + p.trimEnd().length]); b = c + 1; } }
+  return out; }
 function mixed(node, s) { node.replaceChildren(); let i = 0;
-  for (const m of s.matchAll(LTR)) { const a = m.index, z = a + m[0].length;
-    // ו-, ב-, ל-, כש-, מ- לפני הנוסחה, ופסיק או נקודה אחריה, נשארים איתה באותה שורה
-    const pre = (s.slice(i, a).match(/(?:^|\s)([א-ת]{1,3}-)$/) || ['', ''])[1], post = (s.slice(z).match(/^[%.,:;!?]+/) || [''])[0];
-    node.append(s.slice(i, a - pre.length)); const b = document.createElement('bdi'); b.dir = 'ltr'; b.textContent = m[0];
+  for (const [a, z] of runs(s)) {
+    // ו-, ב-, ל-, כש-, מ- וסוגר פותח לפני הנוסחה, וסוגר, פסיק או נקודה אחריה, נשארים איתה באותה שורה
+    const p = s.slice(i, a).match(/(?:(?:^|\s)([א-ת]{1,3}-))?(\(*)$/), pre = (p[1] || '') + p[2], post = s.slice(z).match(/^\)*[%.,:;!?]*/)[0];
+    node.append(s.slice(i, a - pre.length)); const b = document.createElement('bdi'); b.dir = 'ltr'; b.textContent = s.slice(a, z);
     const w = document.createElement('span'); w.className = 'nw'; w.append(pre, b, post); node.append(w); i = z + post.length; }
   node.append(s.slice(i)); return node; }
 // מספר מהתלמיד: 37.7, 37,7 או 12π
