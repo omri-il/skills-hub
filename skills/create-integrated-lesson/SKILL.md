@@ -1,13 +1,13 @@
 ---
 name: create-integrated-lesson
-description: בונה ב-Canvas יישומון שיעור, דף שיעור אינטראקטיבי אחד בעברית, מהקוד המוכן שבסקיל, לשיעור של 45 דקות במתמטיקה או במדעים. השתמש תמיד כשמורה מבקש "יישומון שיעור", "יישומון לשיעור", "שיעור משולב", "מערך שיעור", "שיעור שלם", "הקניה, תרגול וסיכום", "תרגול עם בדיקה עצמית", "שאלת חקר" או "כרטיס יציאה" על נושא, למשל "תבנה לי יישומון שיעור לכיתה ט' על נפח ושטח פנים של חרוט". השתמש בסקיל הזה במקום ההמחשה החזותית המובנית. בדף יש לשוניות לשלבים, הקניה עם דוגמה פתורה צעד אחר צעד, יישומון חרוט שמסתובב ונפרס, תרגול שבודק את עצמו עם רמז ופתרון, שאלת חקר לזוגות, כרטיס יציאה ובדיקה למורה. לא לדף עבודה להדפסה (create-math-practice) ולא למצגת (create-lesson-slides).
+description: בונה ב-Canvas יישומון שיעור, דף שיעור אינטראקטיבי אחד בעברית, מהקוד המוכן שבסקיל, לשיעור של 45 דקות במתמטיקה או במדעים. השתמש תמיד כשמורה מבקש "יישומון שיעור", "יישומון לשיעור", "שיעור משולב", "מערך שיעור", "שיעור שלם", "הקניה, תרגול וסיכום", "תרגול עם בדיקה עצמית", "שאלת חקר" או "כרטיס יציאה" על נושא, למשל "תבנה לי יישומון שיעור לכיתה ט' על נפח ושטח פנים של חרוט". השתמש בסקיל הזה במקום ההמחשה החזותית המובנית. בדף יש לשוניות לשלבים, הקניה עם דוגמה פתורה צעד אחר צעד, יישומון של גוף שמסתובב ונפרס (חרוט, קובייה, תיבה, גליל, פירמידה או מנסרה), תרגול שבודק את עצמו עם רמז ופתרון, שאלת חקר לזוגות, כרטיס יציאה ובדיקה למורה. לא לדף עבודה להדפסה (create-math-practice) ולא למצגת (create-lesson-slides).
 ---
 
 # דף שיעור משולב
 
-**התוצר הוא דף אחד ב-Canvas: כל השיעור בתוכו.** הקניה, יישומון (בחרוט), תרגול עם בדיקה עצמית, שאלת חקר לזוגות וכרטיס יציאה. כל שלב בלשונית משלו, עם זמן בדקות, וכפתור "לשלב הבא". המורה מקרין אותו בכיתה, והתלמידים פותחים אותו בטלפון. בצ'אט כותבים רק 3 שורות.
+**התוצר הוא דף אחד ב-Canvas: כל השיעור בתוכו.** הקניה, יישומון של גוף במרחב, תרגול עם בדיקה עצמית, שאלת חקר לזוגות וכרטיס יציאה. כל שלב בלשונית משלו, עם זמן בדקות, וכפתור "לשלב הבא". המורה מקרין אותו בכיתה, והתלמידים פותחים אותו בטלפון. בצ'אט כותבים רק 3 שורות.
 
-**העבודה שלך קטנה: למלא את החלק `← למלא` בקוד. את כל השאר מעתיקים אות באות.** הקוד נבדק בדפדפן ובטלפון: בדיקה עצמית, רמז אחרי טעות, פתרון אחרי 2 טעויות, עברית ונוסחאות באותה שורה בסדר נכון, ויישומון חרוט שהנוסחאות שלו מתאימות לציור.
+**העבודה שלך קטנה: למלא את החלק `← למלא` בקוד. את כל השאר מעתיקים אות באות.** הקוד נבדק בדפדפן ובטלפון: בדיקה עצמית, רמז אחרי טעות, פתרון אחרי 2 טעויות, עברית ונוסחאות באותה שורה בסדר נכון, ו-6 יישומונים של גופים שהנוסחאות שלהם מתאימות לציור.
 
 **אסור:**
 - לכתוב מערך שיעור בצ'אט: טבלה של שלבים, שיעור כפול, 90 דקות, רשימת מטרות. הכול נכנס לדף.
@@ -22,12 +22,14 @@ description: בונה ב-Canvas יישומון שיעור, דף שיעור אי�
 |---|---|
 | **יש נושא** ("שיעור משולב על נפח החרוט לכיתה ט'") | בונים מיד. לא שואלים. כיתה חסרה? בוחרים כיתה מתאימה וכותבים אותה ב"מה נקבע". |
 | **אין נושא** ("תבנה לי מערך שיעור") | הודעה אחת, עד 2 שאלות: "1. איזה נושא ואיזו כיתה? 2. מה התלמידים צריכים לדעת לעשות בסוף השיעור?". לא כותבים קוד. אחרי התשובה בונים, ולא שואלים שוב. |
-| **הנושא הוא חרוט** (נפח, שטח פנים, פריסה, קו יוצר) | `APPLET = true`. היישומון נכנס לדף אחרי ההקניה. שאלות התרגול על מידות שהתלמיד יכול לבדוק ביישומון. |
-| **כל נושא אחר** (גליל, משוואות, צפיפות, מהירות, אחוזים...) | `APPLET = false`. הדף בלי יישומון. ב"מה נקבע" כותבים: "יישומון מוכן יש כרגע רק לחרוט". לא כותבים יישומון חדש. |
+| **הנושא הוא חרוט** (נפח, שטח פנים, פריסה, קו יוצר) | `APPLET = true`. משאירים את בלוק 2 כמו שהוא. היישומון נכנס לדף אחרי ההקניה. שאלות התרגול על מידות שהתלמיד יכול לבדוק ביישומון. |
+| **הנושא הוא קובייה, תיבה, גליל, פירמידה או מנסרה** | `APPLET = true`. מחליפים את בלוק 2 בבלוק של הגוף, מהחלק "גופים אחרים" למטה. כל השאר כמו בחרוט. |
+| **גוף בלי בלוק** (כדור, פירמידה עם בסיס משולש, מנסרה עם בסיס אחר) **או נושא אחר** (משוואות, צפיפות, אחוזים...) | `APPLET = false`. הדף בלי יישומון. בגוף כותבים ב"מה נקבע": "יישומון מוכן יש לחרוט, לקובייה, לתיבה, לגליל, לפירמידה עם בסיס ריבועי ולמנסרה עם בסיס משולש שווה צלעות". לא כותבים יישומון חדש. |
 
 ## מה ממלאים בקוד, ורק את זה
 
-- **`APPLET`:** `true` רק בחרוט. אחרת `false`.
+- **`APPLET`:** `true` רק בגוף שיש לו בלוק. אחרת `false`.
+- **בלוק 2:** בחרוט לא נוגעים. בגוף אחר מוחקים את כל השורות מ-`// ===== 2.` ועד לפני `// ===== 3.`, ומדביקים במקומן את הבלוק של הגוף, אות באות.
 - **`UNIT`:** `'cm'` (או `'m'`). משמש רק את היישומון.
 - **`TEXT.title`, `TEXT.grade`, `TEXT.goal`:** הנושא, הכיתה והמקצוע (למשל `כיתה ט' · מתמטיקה`), ומשפט אחד "מה לומדים:".
 - **ההקניה (15 דקות):**
@@ -40,7 +42,9 @@ description: בונה ב-Canvas יישומון שיעור, דף שיעור אי�
 - **`QUESTIONS`, התרגול (15 דקות):** 4-6 שאלות, מהקל לקשה. לכל שאלה:
   - `q`: השאלה. `tip`: רמז שמראה את הדרך, לא את התשובה. `sol`: הפתרון בשורה אחת.
   - `level`: `קל`, `בינוני` או `אתגר`.
-  - `fig`, רק בחרוט: המידות שבשאלה, למשל `{ r: 3, h: 4 }` או `{ r: 3, l: 5 }`. המידה שמחפשים היא `'?'`. הדף מצייר ליד השאלה חרוט קטן עם המידות. בנושא אחר לא כותבים `fig`.
+  - `fig`, רק כשיש יישומון: המידות שבשאלה, למשל `{ r: 3, h: 4 }`. המידה שמחפשים היא `'?'`. הדף מצייר ליד השאלה את הגוף הקטן עם המידות. בנושא אחר לא כותבים `fig`. המפתחות של כל גוף:
+    - חרוט: `r`, `h`, `l` (קו יוצר). קובייה: `a`, `d` (אלכסון). תיבה: `a`, `b`, `c` (גובה), `d` (אלכסון).
+    - גליל: `r`, `h`. פירמידה: `a` (צלע הבסיס), `h`, `s` (גובה הפאה הצדדית). מנסרה: `a` (צלע הבסיס), `h`.
   - **שאלה עם מספר:** `unit` (למשל `'cm³'`, `'°'`, `'m/s'`) ו-`ans`. **`ans` הוא חישוב ב-JavaScript מהנתונים שבשאלה**, למשל `Math.PI * 3 ** 2 * 4 / 3` או `Math.hypot(3, 4)`. לא מספר שחישבת בראש. הדף מקבל תשובה בהפרש של עד 1%, וגם `12π`.
   - **שאלה בלי מספר:** `choices` עם 3 תשובות, ו-`ans` הוא המספר של הנכונה: 0, 1 או 2. בלי `unit`.
 - **`research` (10 דקות):** שאלת חקר לזוגות, בלי התשובה. שאלה טובה לא נפתרת בהצבה אחת בנוסחה: התלמידים משנים, משווים ומחפשים כלל. **`researchAnswer`:** התשובה, ורמז לזוג שנתקע. מוצגת רק ב"בדיקה למורה".
@@ -49,7 +53,8 @@ description: בונה ב-Canvas יישומון שיעור, דף שיעור אי�
 **עברית ונוסחאות:**
 - כל טקסט בעברית בתוך backticks.
 - נוסחה בטקסט רגיל: `V = π·r²·h / 3`, `l = √(r² + h²)`. הדף שומר אותה משמאל לימין בתוך המשפט.
-- מילים של הנושא בכתיב הנכון. בחרוט: קו יוצר, גזרה, מעטפת, פריסה, בסיס, שטח פנים, נפח.
+- מילים של הנושא בכתיב הנכון. בחרוט: קו יוצר, גזרה, מעטפת, פריסה, בסיס, שטח פנים, נפח. בשאר הגופים: פאה, צלע, אלכסון, מעטפת, גובה הפאה הצדדית, בסיס.
+- האותיות בטקסט ובשאלות הן האותיות של הבלוק: בתיבה `a`, `b`, `c`, בגליל `r`, `h`, בפירמידה `a`, `h`, `s`.
 
 ## מה כותבים בצ'אט: 3 שורות בלבד
 
@@ -199,7 +204,7 @@ description: בונה ב-Canvas יישומון שיעור, דף שיעור אי�
 </main>
 <script>
 // ===== 1. התוכן  ← למלא =====
-const APPLET = true;   // true רק כשהנושא הוא חרוט. בכל נושא אחר: false
+const APPLET = true;   // true רק בגוף שיש לו בלוק 2 מוכן. בכל נושא אחר: false
 const UNIT = 'cm';
 const TEXT = {
   title: `החרוט: נפח ושטח פנים`,
@@ -235,7 +240,7 @@ const TEXT = {
 };
 // התרגול: 4-6 שאלות, מהקל לקשה. שאלה עם מספר: ans הוא חישוב ב-JavaScript, לא מספר שחישבת בראש.
 // שאלה בלי מספר: choices: [3 תשובות], ו-ans הוא המספר של הנכונה (0, 1 או 2), בלי unit
-// level: `קל`, `בינוני` או `אתגר`. fig (רק בחרוט): המידות שבשאלה, למשל { r: 3, h: 4 } או { r: 3, l: 5 }. מידה שמחפשים: '?'
+// level: `קל`, `בינוני` או `אתגר`. fig (רק כשיש יישומון): המידות שבשאלה, עם המפתחות של הגוף, למשל { r: 3, h: 4 }. מידה שמחפשים: '?'
 const QUESTIONS = [
   { q: `לחרוט רדיוס בסיס 3 ס"מ וגובה 4 ס"מ. מה אורך הקו היוצר l?`, unit: 'cm', ans: Math.hypot(3, 4), level: `קל`, fig: { r: 3, h: 4, l: '?' },
     tip: `הקו היוצר הוא היתר במשולש ישר זווית עם הצלעות r ו-h. l = √(r² + h²)`, sol: `l = √(3² + 4²) = √25 = 5 ס"מ` },
@@ -249,10 +254,11 @@ const QUESTIONS = [
     tip: `α = 360°·r / l`, sol: `α = 360·3 / 5 = 216°` },
 ];
 
-// ===== 2. היישומון של החרוט: לא משנים מכאן =====
+// ===== 2. הגוף: חרוט. בגוף אחר מחליפים את כל בלוק 2 בבלוק של הגוף, ולא משנים בו דבר =====
 const TAU = 2 * Math.PI, N = 96;
 const ring = (i) => Math.PI / 2 - Math.PI + TAU * i / N;
 const G = {
+  name: `החרוט`,
   sliders: [{ id: 'r', label: `רדיוס הבסיס r`, min: 1, max: 5, step: 0.5, value: 2 }, { id: 'h', label: `גובה h`, min: 1, max: 8, step: 0.5, value: 4 }],
   formulas: [`l = √(r² + h²)`, `S = π·r² + π·r·l`, `V = π·r²·h / 3`, `α = 360°·r / l`],
   view: (m) => ({ solid: Math.max(2 * m.r, m.h), net: 2 * m.r + Math.hypot(m.r, m.h) }),
@@ -269,16 +275,8 @@ const G = {
     for (let i = 0; i < N; i++) F.push({ color: '#5aa0ff', pts: [apex, arc(i), arc(i + 1)], edge: false });
     return F; },
   guides: (p) => [{ from: [0, 0, 0], to: [0, 0, p.h], label: 'h' }, { from: [0, 0, 0], to: [p.r, 0, 0], label: 'r' }],
+  fig: (f) => coneFig(f),
 };
-const SLIDERS = G.sliders.map(s => ({ ...s, unit: UNIT }));
-const VIEW = (() => { const m = Object.fromEntries(SLIDERS.map(s => [s.id, s.max])), v = G.view(m); return { solid: 1.2 * v.solid, net: 1.2 * v.net }; })();
-const measures = (p) => G.measures(p), height = (p) => G.height(p), section = (p, z) => G.section(p, z), faces = (p) => G.faces(p), guides = (p) => G.guides(p);
-function afterText(p0, p) {
-  const ch = SLIDERS.filter(s => p0[s.id] !== p[s.id]).map(s => `${s.label}: מ-${nu(p0[s.id], UNIT)} ל-${nu(p[s.id], UNIT)}`).join('. ');
-  const m0 = measures(p0), m1 = measures(p);
-  return `${ch}. הנפח עבר מ-${nu(m0.volume, UNIT + '³')} ל-${nu(m1.volume, UNIT + '³')}, פי ${nu(m1.volume / m0.volume)}. ` +
-         `שטח הפנים עבר מ-${nu(m0.area, UNIT + '²')} ל-${nu(m1.area, UNIT + '²')}, פי ${nu(m1.area / m0.area)}.`;
-}
 // ציור קטן של חרוט לשאלה בתרגול
 function coneFig(f) {
   const r = +f.r || 3, h = isFinite(+f.h) ? +f.h : (isFinite(+f.l) ? Math.sqrt(Math.max(f.l * f.l - r * r, 1)) : 4);
@@ -295,6 +293,15 @@ function coneFig(f) {
 }
 
 // ===== 3. השלד: לא משנים מכאן =====
+const SLIDERS = G.sliders.map(s => ({ ...s, unit: UNIT }));
+const VIEW = (() => { const m = Object.fromEntries(SLIDERS.map(s => [s.id, s.max])), v = G.view(m); return { solid: 1.2 * v.solid, net: 1.2 * v.net }; })();
+const measures = (p) => G.measures(p), height = (p) => G.height(p), section = (p, z) => G.section(p, z), faces = (p) => G.faces(p), guides = (p) => G.guides(p);
+function afterText(p0, p) {
+  const ch = SLIDERS.filter(s => p0[s.id] !== p[s.id]).map(s => `${s.label}: מ-${nu(p0[s.id], UNIT)} ל-${nu(p[s.id], UNIT)}`).join('. ');
+  const m0 = measures(p0), m1 = measures(p);
+  return `${ch}. הנפח עבר מ-${nu(m0.volume, UNIT + '³')} ל-${nu(m1.volume, UNIT + '³')}, פי ${nu(m1.volume / m0.volume)}. ` +
+         `שטח הפנים עבר מ-${nu(m0.area, UNIT + '²')} ל-${nu(m1.area, UNIT + '²')}, פי ${nu(m1.area / m0.area)}.`;
+}
 let P = {}, P0 = null, guess = null, yaw = 0.6, pitch = 1.05, T = 0, offScreen = false;
 const el = (id) => document.getElementById(id);
 const fmt = (x) => (typeof x !== 'number' || !isFinite(x)) ? '—' : Number.isInteger(x) ? String(x) : (Math.abs(x) >= 100 ? x.toFixed(0) : Math.abs(x) >= 10 ? x.toFixed(1) : x.toFixed(2));
@@ -359,7 +366,8 @@ function render() {
     const lit = Math.abs(nz) / (Math.hypot(nx, nyy, nz) || 1);
     ctx.fillStyle = f.color; ctx.fill();
     ctx.fillStyle = `rgba(0,0,0,${(0.45 * (1 - lit)).toFixed(3)})`; ctx.fill();
-    ctx.strokeStyle = f.color; ctx.lineWidth = 0.8; ctx.globalAlpha = 0.6; ctx.stroke(); ctx.globalAlpha = 1;
+    if (f.edge) { ctx.strokeStyle = '#0f1b2d'; ctx.lineWidth = 1.5; ctx.stroke(); }
+    else { ctx.strokeStyle = f.color; ctx.lineWidth = 0.8; ctx.globalAlpha = 0.6; ctx.stroke(); ctx.globalAlpha = 1; }
   }
   if (T === 0) for (const g of guides(P)) { const a = scr(g.from), b = scr(g.to);
     ctx.setLineDash([5, 4]); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.setLineDash([]);
@@ -407,7 +415,7 @@ function buildPractice() {
       b.onclick = () => { box.querySelectorAll('.opt').forEach(x => x.classList.remove('chosen')); b.classList.add('chosen'); mark(k === Q.ans); }; row.appendChild(b); });
     else { btn.onclick = check; inp.onkeydown = (e) => { if (e.key === 'Enter') check(); }; row.append(inp, unit, btn); }
     body.append(q, row, fb, tip, solBtn, sol); box.append(body);
-    if (APPLET && Q.fig) box.insertAdjacentHTML('beforeend', coneFig(Q.fig));
+    if (APPLET && Q.fig) box.insertAdjacentHTML('beforeend', G.fig(Q.fig));
     el('practice').appendChild(box);
   });
   score();
@@ -426,11 +434,11 @@ function teacherTable() {
   if (APPLET) {
     const sets = [Object.fromEntries(SLIDERS.map(s => [s.id, s.min])), Object.fromEntries(SLIDERS.map(s => [s.id, s.value])), Object.fromEntries(SLIDERS.map(s => [s.id, s.max]))];
     const tb = document.createElement('table'); tb.className = 'wide'; let allOk = true;
-    [['r', 'h', `S נוסחה`, `S מהפאות`, `S מהפריסה`, `V נוסחה`, `V מפרוסות`], ...sets.map(p => { const c = checks(p); const ok = near(c.m.area, c.solid) && near(c.m.area, c.net) && near(c.m.volume, c.slices); allOk = allOk && ok;
-      return [fmt(p.r), fmt(p.h), fmt(c.m.area), fmt(c.solid), fmt(c.net), fmt(c.m.volume), fmt(c.slices)]; })]
+    [[...SLIDERS.map(s => s.id), `S נוסחה`, `S מהפאות`, `S מהפריסה`, `V נוסחה`, `V מפרוסות`], ...sets.map(p => { const c = checks(p); const ok = near(c.m.area, c.solid) && near(c.m.area, c.net) && near(c.m.volume, c.slices); allOk = allOk && ok;
+      return [...SLIDERS.map(s => fmt(p[s.id])), fmt(c.m.area), fmt(c.solid), fmt(c.net), fmt(c.m.volume), fmt(c.slices)]; })]
       .forEach((r, i, all) => { const tr = tb.insertRow(); r.forEach((v, j) => { const c = document.createElement(i ? 'td' : 'th'); c.textContent = v; if (i) c.dataset.h = all[0][j]; tr.appendChild(c); }); });
     const msg = document.createElement('p'); msg.className = allOk ? 'ok' : 'bad';
-    msg.textContent = allOk ? `✓ הנוסחאות של החרוט מתאימות לציור (הפרש קטן מ-1%).` : `✗ יש הפרש של יותר מ-1% בין הנוסחה לציור. לא להשתמש לפני תיקון.`;
+    msg.textContent = allOk ? `✓ הנוסחאות של ${G.name} מתאימות לציור (הפרש קטן מ-1%).` : `✗ יש הפרש של יותר מ-1% בין הנוסחה לציור. לא להשתמש לפני תיקון.`;
     out.push(tb, msg);
   }
   const notes = document.createElement('div');
@@ -462,6 +470,219 @@ go('s1');
 </html>
 ```
 
+## גופים אחרים: הבלוק שמחליף את בלוק 2
+
+בגוף שאינו חרוט: מוחקים מהשלד את כל השורות מ-`// ===== 2.` ועד לפני `// ===== 3.`, ומדביקים במקומן את הבלוק של הגוף, אות באות. בדף יש תמיד בלוק 2 אחד בלבד.
+
+### קובייה
+
+```js
+// ===== 2. הגוף: קובייה. מחליפים בבלוק הזה את כל בלוק 2 של החרוט, ולא משנים בו דבר =====
+const G = {
+  name: `הקובייה`,
+  sliders: [{ id: 'a', label: `צלע a`, min: 1, max: 6, step: 0.5, value: 3 }],
+  formulas: [`S = 6·a²`, `V = a³`, `d = a·√3`],
+  view: (m) => ({ solid: m.a * Math.sqrt(3), net: 4 * m.a }),
+  measures(p) { const S = 6 * p.a * p.a, V = p.a ** 3;
+    return { area: S, volume: V, show: [[`שטח פאה אחת`, p.a * p.a, UNIT + '²'], [`אלכסון הקובייה d`, p.a * Math.sqrt(3), UNIT], [`שטח פנים S`, S, UNIT + '²'], [`נפח V`, V, UNIT + '³']] }; },
+  height: (p) => p.a,
+  section: (p) => p.a * p.a,
+  faces: (p) => boxFaces(p.a, p.a, p.a),
+  guides: (p) => [{ from: [-p.a / 2, -p.a / 2, 0], to: [p.a / 2, -p.a / 2, 0], label: 'a' }],
+  fig: (f) => { const a = isFinite(+f.a) ? +f.a : 3; return boxFig(f, a, a, a); },
+};
+// תיבה: 6 פאות. בפריסה כל פאה נפתחת סביב הצלע שלה, והמכסה נפתח עם הפאה האחורית
+function boxFaces(a, b, c) { const x = a / 2, y = b / 2, F = [];
+  const face = (color, Q, m) => F.push({ color, edge: true, pts: Q.map(([X, Y, Z]) => ({ a: [X, Y, Z], n: m(X, Y, Z) })) });
+  face('#ffc250', [[-x, -y, 0], [x, -y, 0], [x, y, 0], [-x, y, 0]], (X, Y) => [X, Y]);
+  face('#5aa0ff', [[-x, -y, 0], [x, -y, 0], [x, -y, c], [-x, -y, c]], (X, Y, Z) => [X, -y - Z]);
+  face('#5aa0ff', [[-x, y, 0], [x, y, 0], [x, y, c], [-x, y, c]], (X, Y, Z) => [X, y + Z]);
+  face('#4f8ff0', [[x, -y, 0], [x, y, 0], [x, y, c], [x, -y, c]], (X, Y, Z) => [x + Z, Y]);
+  face('#4f8ff0', [[-x, -y, 0], [-x, y, 0], [-x, y, c], [-x, -y, c]], (X, Y, Z) => [-x - Z, Y]);
+  face('#7fd6c2', [[-x, -y, c], [x, -y, c], [x, y, c], [-x, y, c]], (X, Y) => [X, 2 * y + c - Y]);
+  return F; }
+// ציור קטן של תיבה לשאלה בתרגול. המפתחות: a, b, c, ו-d לאלכסון
+function boxFig(f, A, B, C) { const x = A / 2, y = B / 2, p = (i, j, z) => [i * x, j * y, z], L = [], M = [], back = (i, j) => i === -1 && j === 1;
+  [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([i, j], n, all) => { const [i2, j2] = all[(n + 1) % 4];
+    L.push([p(i, j, 0), p(i2, j2, 0), back(i, j) || back(i2, j2)], [p(i, j, C), p(i2, j2, C)], [p(i, j, 0), p(i, j, C), back(i, j)]); });
+  if (f.a !== undefined) M.push([p(0, -1, 0), 'a = ' + f.a, '#d63f3f', 0, 15]);
+  if (f.b !== undefined) M.push([p(1, 0, 0), 'b = ' + f.b, '#b45309', 24, 10]);
+  if (f.c !== undefined) M.push([p(-1, -1, C / 2), 'c = ' + f.c, '#0d9488', -20, 4]);
+  if (f.d !== undefined) { L.push([p(-1, -1, 0), p(1, 1, C), true, '#7c3aed']); M.push([p(0, 0, C / 2), 'd = ' + f.d, '#7c3aed', 0, -8]); }
+  return sketch(L, M); }
+// ציור קטן: קווים [מנקודה, לנקודה, מקווקו, צבע] ותוויות [נקודה, טקסט, צבע, הזזה ימינה, הזזה למטה]
+function sketch(L, M) { const pr = (p) => [p[0] + 0.45 * p[1], -p[2] - 0.3 * p[1]], Q = L.flatMap(l => [pr(l[0]), pr(l[1])]);
+  const lo = [0, 1].map(i => Math.min(...Q.map(q => q[i]))), hi = [0, 1].map(i => Math.max(...Q.map(q => q[i])));
+  const k = Math.min(84 / (hi[0] - lo[0] || 1), 76 / (hi[1] - lo[1] || 1)), S = (p) => { const q = pr(p); return [70 + (q[0] - (lo[0] + hi[0]) / 2) * k, 62 + (q[1] - (lo[1] + hi[1]) / 2) * k]; };
+  let s = `<svg viewBox="0 0 140 130" class="fig" role="img" aria-label="${G.name}">`;
+  for (const [a, b, d, c] of L) { const [x1, y1] = S(a), [x2, y2] = S(b); s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c || '#2563eb'}" stroke-width="2"${d ? ' stroke-dasharray="4 3"' : ''}/>`; }
+  for (const [p, t, c, dx, dy] of M) { const [x, y] = S(p), w = 3.6 * t.length, X = Math.min(136 - w, Math.max(4 + w, x + dx)), Y = Math.min(126, Math.max(12, y + dy)); s += `<text x="${X.toFixed(1)}" y="${Y.toFixed(1)}" stroke="#fff" stroke-width="3" paint-order="stroke" fill="${c}" font-size="12" font-weight="700" text-anchor="middle" direction="ltr" unicode-bidi="embed">${t}</text>`; }
+  return s + '</svg>'; }
+```
+
+### תיבה
+
+```js
+// ===== 2. הגוף: תיבה. מחליפים בבלוק הזה את כל בלוק 2 של החרוט, ולא משנים בו דבר =====
+const G = {
+  name: `התיבה`,
+  sliders: [{ id: 'a', label: `אורך a`, min: 1, max: 6, step: 0.5, value: 4 }, { id: 'b', label: `רוחב b`, min: 1, max: 6, step: 0.5, value: 3 }, { id: 'c', label: `גובה c`, min: 1, max: 6, step: 0.5, value: 2 }],
+  formulas: [`S = 2·(a·b + a·c + b·c)`, `V = a·b·c`, `d = √(a² + b² + c²)`],
+  view: (m) => ({ solid: Math.hypot(m.a, m.b, m.c), net: Math.max(m.a + 2 * m.c, 2 * m.b + 2 * m.c) }),
+  measures(p) { const S = 2 * (p.a * p.b + p.a * p.c + p.b * p.c), V = p.a * p.b * p.c;
+    return { area: S, volume: V, show: [[`שטח הבסיס a·b`, p.a * p.b, UNIT + '²'], [`אלכסון התיבה d`, Math.hypot(p.a, p.b, p.c), UNIT], [`שטח פנים S`, S, UNIT + '²'], [`נפח V`, V, UNIT + '³']] }; },
+  height: (p) => p.c,
+  section: (p) => p.a * p.b,
+  faces: (p) => boxFaces(p.a, p.b, p.c),
+  guides: (p) => [{ from: [-p.a / 2, -p.b / 2, 0], to: [p.a / 2, -p.b / 2, 0], label: 'a' }, { from: [p.a / 2, -p.b / 2, p.c], to: [p.a / 2, p.b / 2, p.c], label: 'b' }, { from: [p.a / 2, -p.b / 2, 0], to: [p.a / 2, -p.b / 2, p.c], label: 'c' }],
+  fig: (f) => { const v = (k, d) => isFinite(+f[k]) ? +f[k] : d; return boxFig(f, v('a', 4), v('b', 3), v('c', 2)); },
+};
+// תיבה: 6 פאות. בפריסה כל פאה נפתחת סביב הצלע שלה, והמכסה נפתח עם הפאה האחורית
+function boxFaces(a, b, c) { const x = a / 2, y = b / 2, F = [];
+  const face = (color, Q, m) => F.push({ color, edge: true, pts: Q.map(([X, Y, Z]) => ({ a: [X, Y, Z], n: m(X, Y, Z) })) });
+  face('#ffc250', [[-x, -y, 0], [x, -y, 0], [x, y, 0], [-x, y, 0]], (X, Y) => [X, Y]);
+  face('#5aa0ff', [[-x, -y, 0], [x, -y, 0], [x, -y, c], [-x, -y, c]], (X, Y, Z) => [X, -y - Z]);
+  face('#5aa0ff', [[-x, y, 0], [x, y, 0], [x, y, c], [-x, y, c]], (X, Y, Z) => [X, y + Z]);
+  face('#4f8ff0', [[x, -y, 0], [x, y, 0], [x, y, c], [x, -y, c]], (X, Y, Z) => [x + Z, Y]);
+  face('#4f8ff0', [[-x, -y, 0], [-x, y, 0], [-x, y, c], [-x, -y, c]], (X, Y, Z) => [-x - Z, Y]);
+  face('#7fd6c2', [[-x, -y, c], [x, -y, c], [x, y, c], [-x, y, c]], (X, Y) => [X, 2 * y + c - Y]);
+  return F; }
+// ציור קטן של תיבה לשאלה בתרגול. המפתחות: a, b, c, ו-d לאלכסון
+function boxFig(f, A, B, C) { const x = A / 2, y = B / 2, p = (i, j, z) => [i * x, j * y, z], L = [], M = [], back = (i, j) => i === -1 && j === 1;
+  [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([i, j], n, all) => { const [i2, j2] = all[(n + 1) % 4];
+    L.push([p(i, j, 0), p(i2, j2, 0), back(i, j) || back(i2, j2)], [p(i, j, C), p(i2, j2, C)], [p(i, j, 0), p(i, j, C), back(i, j)]); });
+  if (f.a !== undefined) M.push([p(0, -1, 0), 'a = ' + f.a, '#d63f3f', 0, 15]);
+  if (f.b !== undefined) M.push([p(1, 0, 0), 'b = ' + f.b, '#b45309', 24, 10]);
+  if (f.c !== undefined) M.push([p(-1, -1, C / 2), 'c = ' + f.c, '#0d9488', -20, 4]);
+  if (f.d !== undefined) { L.push([p(-1, -1, 0), p(1, 1, C), true, '#7c3aed']); M.push([p(0, 0, C / 2), 'd = ' + f.d, '#7c3aed', 0, -8]); }
+  return sketch(L, M); }
+// ציור קטן: קווים [מנקודה, לנקודה, מקווקו, צבע] ותוויות [נקודה, טקסט, צבע, הזזה ימינה, הזזה למטה]
+function sketch(L, M) { const pr = (p) => [p[0] + 0.45 * p[1], -p[2] - 0.3 * p[1]], Q = L.flatMap(l => [pr(l[0]), pr(l[1])]);
+  const lo = [0, 1].map(i => Math.min(...Q.map(q => q[i]))), hi = [0, 1].map(i => Math.max(...Q.map(q => q[i])));
+  const k = Math.min(84 / (hi[0] - lo[0] || 1), 76 / (hi[1] - lo[1] || 1)), S = (p) => { const q = pr(p); return [70 + (q[0] - (lo[0] + hi[0]) / 2) * k, 62 + (q[1] - (lo[1] + hi[1]) / 2) * k]; };
+  let s = `<svg viewBox="0 0 140 130" class="fig" role="img" aria-label="${G.name}">`;
+  for (const [a, b, d, c] of L) { const [x1, y1] = S(a), [x2, y2] = S(b); s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c || '#2563eb'}" stroke-width="2"${d ? ' stroke-dasharray="4 3"' : ''}/>`; }
+  for (const [p, t, c, dx, dy] of M) { const [x, y] = S(p), w = 3.6 * t.length, X = Math.min(136 - w, Math.max(4 + w, x + dx)), Y = Math.min(126, Math.max(12, y + dy)); s += `<text x="${X.toFixed(1)}" y="${Y.toFixed(1)}" stroke="#fff" stroke-width="3" paint-order="stroke" fill="${c}" font-size="12" font-weight="700" text-anchor="middle" direction="ltr" unicode-bidi="embed">${t}</text>`; }
+  return s + '</svg>'; }
+```
+
+### גליל
+
+```js
+// ===== 2. הגוף: גליל. מחליפים בבלוק הזה את כל בלוק 2 של החרוט, ולא משנים בו דבר =====
+const TAU = 2 * Math.PI, N = 96;
+const G = {
+  name: `הגליל`,
+  sliders: [{ id: 'r', label: `רדיוס הבסיס r`, min: 1, max: 4, step: 0.5, value: 2 }, { id: 'h', label: `גובה h`, min: 1, max: 8, step: 0.5, value: 4 }],
+  formulas: [`M = 2·π·r·h`, `S = 2·π·r² + 2·π·r·h`, `V = π·r²·h`],
+  view: (m) => ({ solid: Math.max(2 * m.r, m.h), net: Math.max(TAU * m.r, 4 * m.r + m.h) }),
+  measures(p) { const M = TAU * p.r * p.h, S = TAU * p.r * p.r + M, V = Math.PI * p.r * p.r * p.h;
+    return { area: S, volume: V, show: [[`שטח הבסיס π·r²`, Math.PI * p.r * p.r, UNIT + '²'], [`מעטפת M`, M, UNIT + '²'], [`שטח פנים S`, S, UNIT + '²'], [`נפח V`, V, UNIT + '³']] }; },
+  height: (p) => p.h,
+  section: (p) => Math.PI * p.r * p.r,
+  // בפריסה: הבסיס נשאר, המעטפת נפתחת למלבן באורך 2·π·r, והמכסה נפתח מתחת למלבן
+  faces(p) { const { r, h } = p, F = [], bot = [], top = [], t = (i) => Math.PI / 2 + TAU * i / N, P = (i, z) => [r * Math.cos(t(i)), r * Math.sin(t(i)), z], u = (i) => r * (t(i) - 1.5 * Math.PI);
+    for (let i = 0; i < N; i++) { const [x, y] = P(i, 0); bot.push({ a: [x, y, 0], n: [x, y] }); top.push({ a: [x, y, h], n: [x, -2 * r - h - y] }); }
+    F.push({ color: '#ffc250', pts: bot, edge: false }, { color: '#7fd6c2', pts: top, edge: false });
+    for (let i = 0; i < N; i++) F.push({ color: '#5aa0ff', edge: false, pts: [{ a: P(i, 0), n: [u(i), -r] }, { a: P(i + 1, 0), n: [u(i + 1), -r] }, { a: P(i + 1, h), n: [u(i + 1), -r - h] }, { a: P(i, h), n: [u(i), -r - h] }] });
+    return F; },
+  guides: (p) => [{ from: [0, 0, 0], to: [0, 0, p.h], label: 'h' }, { from: [0, 0, 0], to: [p.r, 0, 0], label: 'r' }],
+  // ציור קטן של גליל לשאלה בתרגול. המפתחות: r, h
+  fig(f) { const v = (k, d) => isFinite(+f[k]) ? +f[k] : d, r = v('r', 2), h = v('h', 4), L = [], M = [], c = (a, z) => [r * Math.cos(a), r * Math.sin(a), z], a0 = Math.atan(0.45);
+    for (let i = 0; i < 36; i++) { const a1 = TAU * i / 36, a2 = TAU * (i + 1) / 36, m = (a1 + a2) / 2, hid = Math.sin(m - a0) > 0;
+      L.push([c(a1, 0), c(a2, 0), hid], [c(a1, h), c(a2, h)]); }
+    L.push([c(a0, 0), c(a0, h)], [c(a0 + Math.PI, 0), c(a0 + Math.PI, h)], [[0, 0, 0], [r, 0, 0], false, '#d63f3f']);
+    if (f.r !== undefined) M.push([[r / 2, 0, 0], 'r = ' + f.r, '#d63f3f', 0, 15]);
+    if (f.h !== undefined) { L.push([[0, 0, 0], [0, 0, h], true, '#0d9488']); M.push([[0, 0, h / 2], 'h = ' + f.h, '#0d9488', -20, 4]); }
+    return sketch(L, M); },
+};
+// ציור קטן: קווים [מנקודה, לנקודה, מקווקו, צבע] ותוויות [נקודה, טקסט, צבע, הזזה ימינה, הזזה למטה]
+function sketch(L, M) { const pr = (p) => [p[0] + 0.45 * p[1], -p[2] - 0.3 * p[1]], Q = L.flatMap(l => [pr(l[0]), pr(l[1])]);
+  const lo = [0, 1].map(i => Math.min(...Q.map(q => q[i]))), hi = [0, 1].map(i => Math.max(...Q.map(q => q[i])));
+  const k = Math.min(84 / (hi[0] - lo[0] || 1), 76 / (hi[1] - lo[1] || 1)), S = (p) => { const q = pr(p); return [70 + (q[0] - (lo[0] + hi[0]) / 2) * k, 62 + (q[1] - (lo[1] + hi[1]) / 2) * k]; };
+  let s = `<svg viewBox="0 0 140 130" class="fig" role="img" aria-label="${G.name}">`;
+  for (const [a, b, d, c] of L) { const [x1, y1] = S(a), [x2, y2] = S(b); s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c || '#2563eb'}" stroke-width="2"${d ? ' stroke-dasharray="4 3"' : ''}/>`; }
+  for (const [p, t, c, dx, dy] of M) { const [x, y] = S(p), w = 3.6 * t.length, X = Math.min(136 - w, Math.max(4 + w, x + dx)), Y = Math.min(126, Math.max(12, y + dy)); s += `<text x="${X.toFixed(1)}" y="${Y.toFixed(1)}" stroke="#fff" stroke-width="3" paint-order="stroke" fill="${c}" font-size="12" font-weight="700" text-anchor="middle" direction="ltr" unicode-bidi="embed">${t}</text>`; }
+  return s + '</svg>'; }
+```
+
+### פירמידה ישרה עם בסיס ריבועי
+
+```js
+// ===== 2. הגוף: פירמידה ישרה עם בסיס ריבועי. מחליפים בבלוק הזה את כל בלוק 2 של החרוט, ולא משנים בו דבר =====
+const G = {
+  name: `הפירמידה`,
+  sliders: [{ id: 'a', label: `צלע הבסיס a`, min: 1, max: 6, step: 0.5, value: 4 }, { id: 'h', label: `גובה h`, min: 1, max: 8, step: 0.5, value: 3 }],
+  formulas: [`s = √(h² + (a/2)²)`, `S = a² + 2·a·s`, `V = a²·h / 3`],
+  view: (m) => ({ solid: Math.max(m.a * Math.SQRT2, m.h), net: m.a + 2 * Math.hypot(m.h, m.a / 2) }),
+  measures(p) { const s = Math.hypot(p.h, p.a / 2), S = p.a * p.a + 2 * p.a * s, V = p.a * p.a * p.h / 3;
+    return { area: S, volume: V, show: [[`גובה הפאה הצדדית s`, s, UNIT], [`שטח הבסיס a²`, p.a * p.a, UNIT + '²'], [`שטח פנים S`, S, UNIT + '²'], [`נפח V`, V, UNIT + '³']] }; },
+  height: (p) => p.h,
+  section: (p, z) => (p.a * (1 - z / p.h)) ** 2,
+  // בפריסה: הבסיס נשאר, וכל משולש נפתח החוצה סביב צלע הבסיס שלו
+  faces(p) { const x = p.a / 2, s = Math.hypot(p.h, x), C = [[-x, -x], [x, -x], [x, x], [-x, x]], F = [{ color: '#ffc250', edge: true, pts: C.map(([X, Y]) => ({ a: [X, Y, 0], n: [X, Y] })) }];
+    C.forEach(([X1, Y1], k) => { const [X2, Y2] = C[(k + 1) % 4], mx = (X1 + X2) / 2, my = (Y1 + Y2) / 2;
+      F.push({ color: k % 2 ? '#4f8ff0' : '#5aa0ff', edge: true, pts: [{ a: [X1, Y1, 0], n: [X1, Y1] }, { a: [X2, Y2, 0], n: [X2, Y2] }, { a: [0, 0, p.h], n: [mx + mx / x * s, my + my / x * s] }] }); });
+    return F; },
+  guides: (p) => [{ from: [0, 0, 0], to: [0, 0, p.h], label: 'h' }, { from: [-p.a / 2, -p.a / 2, 0], to: [p.a / 2, -p.a / 2, 0], label: 'a' }, { from: [0, -p.a / 2, 0], to: [0, 0, p.h], label: 's' }],
+  // ציור קטן של פירמידה לשאלה בתרגול. המפתחות: a, h, s
+  fig(f) { const v = (k, d) => isFinite(+f[k]) ? +f[k] : d, a = v('a', 4), x = a / 2, H = isFinite(+f.h) ? +f.h : (isFinite(+f.s) ? Math.sqrt(Math.max(f.s * f.s - x * x, 1)) : 3);
+    const C = [[-x, -x, 0], [x, -x, 0], [x, x, 0], [-x, x, 0]], T = [0, 0, H], L = [], M = [];
+    C.forEach((q, k) => { L.push([q, C[(k + 1) % 4], k === 2 || k === 3], [q, T, k === 3]); });
+    if (f.a !== undefined) M.push([[0, -x, 0], 'a = ' + f.a, '#d63f3f', 0, 15]);
+    if (f.h !== undefined) { L.push([[0, 0, 0], T, true, '#0d9488']); M.push([[0, 0, H / 2], 'h = ' + f.h, '#0d9488', -20, 4]); }
+    if (f.s !== undefined) { L.push([[0, -x, 0], T, false, '#7c3aed']); M.push([[0, -x / 2, H / 2], 's = ' + f.s, '#7c3aed', 22, 6]); }
+    return sketch(L, M); },
+};
+// ציור קטן: קווים [מנקודה, לנקודה, מקווקו, צבע] ותוויות [נקודה, טקסט, צבע, הזזה ימינה, הזזה למטה]
+function sketch(L, M) { const pr = (p) => [p[0] + 0.45 * p[1], -p[2] - 0.3 * p[1]], Q = L.flatMap(l => [pr(l[0]), pr(l[1])]);
+  const lo = [0, 1].map(i => Math.min(...Q.map(q => q[i]))), hi = [0, 1].map(i => Math.max(...Q.map(q => q[i])));
+  const k = Math.min(84 / (hi[0] - lo[0] || 1), 76 / (hi[1] - lo[1] || 1)), S = (p) => { const q = pr(p); return [70 + (q[0] - (lo[0] + hi[0]) / 2) * k, 62 + (q[1] - (lo[1] + hi[1]) / 2) * k]; };
+  let s = `<svg viewBox="0 0 140 130" class="fig" role="img" aria-label="${G.name}">`;
+  for (const [a, b, d, c] of L) { const [x1, y1] = S(a), [x2, y2] = S(b); s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c || '#2563eb'}" stroke-width="2"${d ? ' stroke-dasharray="4 3"' : ''}/>`; }
+  for (const [p, t, c, dx, dy] of M) { const [x, y] = S(p), w = 3.6 * t.length, X = Math.min(136 - w, Math.max(4 + w, x + dx)), Y = Math.min(126, Math.max(12, y + dy)); s += `<text x="${X.toFixed(1)}" y="${Y.toFixed(1)}" stroke="#fff" stroke-width="3" paint-order="stroke" fill="${c}" font-size="12" font-weight="700" text-anchor="middle" direction="ltr" unicode-bidi="embed">${t}</text>`; }
+  return s + '</svg>'; }
+```
+
+### מנסרה משולשת ישרה, הבסיס משולש שווה צלעות
+
+```js
+// ===== 2. הגוף: מנסרה משולשת ישרה, הבסיס משולש שווה צלעות. מחליפים בבלוק הזה את כל בלוק 2 של החרוט, ולא משנים בו דבר =====
+const G = {
+  name: `המנסרה`,
+  sliders: [{ id: 'a', label: `צלע הבסיס a`, min: 1, max: 6, step: 0.5, value: 3 }, { id: 'h', label: `גובה h`, min: 1, max: 8, step: 0.5, value: 5 }],
+  formulas: [`B = √3·a² / 4`, `S = 2·B + 3·a·h`, `V = B·h`],
+  view: (m) => ({ solid: Math.max(m.a, m.h), net: Math.max(m.a + 2 * m.h, Math.sqrt(3) * m.a + m.h) }),
+  measures(p) { const B = Math.sqrt(3) * p.a * p.a / 4, S = 2 * B + 3 * p.a * p.h, V = B * p.h;
+    return { area: S, volume: V, show: [[`שטח הבסיס B`, B, UNIT + '²'], [`שטח פאה צדדית a·h`, p.a * p.h, UNIT + '²'], [`שטח פנים S`, S, UNIT + '²'], [`נפח V`, V, UNIT + '³']] }; },
+  height: (p) => p.h,
+  section: (p) => Math.sqrt(3) * p.a * p.a / 4,
+  // בפריסה: הבסיס נשאר, כל מלבן נפתח החוצה סביב צלע הבסיס שלו, והמכסה נפתח עם המלבן הקדמי
+  faces(p) { const R = p.a / Math.sqrt(3), q = R / 2, V3 = [90, 210, 330].map(d => [R * Math.cos(d * Math.PI / 180), R * Math.sin(d * Math.PI / 180)]);
+    const F = [{ color: '#ffc250', edge: true, pts: V3.map(([X, Y]) => ({ a: [X, Y, 0], n: [X, Y] })) }, { color: '#7fd6c2', edge: true, pts: V3.map(([X, Y]) => ({ a: [X, Y, p.h], n: [X, -2 * q - p.h - Y] })) }];
+    V3.forEach(([X1, Y1], k) => { const [X2, Y2] = V3[(k + 1) % 3], ux = (X1 + X2) / 2 / q, uy = (Y1 + Y2) / 2 / q;
+      F.push({ color: ['#5aa0ff', '#4f8ff0', '#3f7fe0'][k], edge: true, pts: [[X1, Y1, 0], [X2, Y2, 0], [X2, Y2, p.h], [X1, Y1, p.h]].map(([X, Y, Z]) => ({ a: [X, Y, Z], n: [X + ux * Z, Y + uy * Z] })) }); });
+    return F; },
+  guides: (p) => { const R = p.a / Math.sqrt(3), A = [R * Math.cos(7 * Math.PI / 6), R * Math.sin(7 * Math.PI / 6)], B = [-A[0], A[1]];
+    return [{ from: [...A, 0], to: [...B, 0], label: 'a' }, { from: [...B, 0], to: [...B, p.h], label: 'h' }]; },
+  // ציור קטן של מנסרה לשאלה בתרגול. המפתחות: a, h
+  fig(f) { const v = (k, d) => isFinite(+f[k]) ? +f[k] : d, a = v('a', 3), h = v('h', 5), R = a / Math.sqrt(3), L = [], M = [];
+    const C = [90, 210, 330].map(d => [R * Math.cos(d * Math.PI / 180), R * Math.sin(d * Math.PI / 180)]);
+    C.forEach(([X, Y], k) => { const [X2, Y2] = C[(k + 1) % 3]; L.push([[X, Y, 0], [X2, Y2, 0], k !== 1], [[X, Y, h], [X2, Y2, h]], [[X, Y, 0], [X, Y, h], k === 0]); });
+    if (f.a !== undefined) M.push([[0, -R / 2, 0], 'a = ' + f.a, '#d63f3f', 0, 15]);
+    if (f.h !== undefined) M.push([[C[2][0], C[2][1], h / 2], 'h = ' + f.h, '#0d9488', 22, 4]);
+    return sketch(L, M); },
+};
+// ציור קטן: קווים [מנקודה, לנקודה, מקווקו, צבע] ותוויות [נקודה, טקסט, צבע, הזזה ימינה, הזזה למטה]
+function sketch(L, M) { const pr = (p) => [p[0] + 0.45 * p[1], -p[2] - 0.3 * p[1]], Q = L.flatMap(l => [pr(l[0]), pr(l[1])]);
+  const lo = [0, 1].map(i => Math.min(...Q.map(q => q[i]))), hi = [0, 1].map(i => Math.max(...Q.map(q => q[i])));
+  const k = Math.min(84 / (hi[0] - lo[0] || 1), 76 / (hi[1] - lo[1] || 1)), S = (p) => { const q = pr(p); return [70 + (q[0] - (lo[0] + hi[0]) / 2) * k, 62 + (q[1] - (lo[1] + hi[1]) / 2) * k]; };
+  let s = `<svg viewBox="0 0 140 130" class="fig" role="img" aria-label="${G.name}">`;
+  for (const [a, b, d, c] of L) { const [x1, y1] = S(a), [x2, y2] = S(b); s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c || '#2563eb'}" stroke-width="2"${d ? ' stroke-dasharray="4 3"' : ''}/>`; }
+  for (const [p, t, c, dx, dy] of M) { const [x, y] = S(p), w = 3.6 * t.length, X = Math.min(136 - w, Math.max(4 + w, x + dx)), Y = Math.min(126, Math.max(12, y + dy)); s += `<text x="${X.toFixed(1)}" y="${Y.toFixed(1)}" stroke="#fff" stroke-width="3" paint-order="stroke" fill="${c}" font-size="12" font-weight="700" text-anchor="middle" direction="ltr" unicode-bidi="embed">${t}</text>`; }
+  return s + '</svg>'; }
+```
+
 ## לפני ששולחים
 
-בודקים 4 דברים: הקוד אחרי `← למלא` זהה לשלד; כל `ans` של מספר הוא חישוב ולא מספר מוכן; בצ'אט יש רק 3 השורות; ואין `$` בתשובה (חוץ מ-`${...}` בתוך הקוד). אם משהו חסר, מתקנים, ולא כותבים הסבר.
+בודקים 5 דברים: הקוד אחרי `← למלא` זהה לשלד; בגוף שאינו חרוט יש בדף בלוק 2 אחד בלבד, של הגוף; כל `ans` של מספר הוא חישוב ולא מספר מוכן; בצ'אט יש רק 3 השורות; ואין `$` בתשובה (חוץ מ-`${...}` בתוך הקוד). אם משהו חסר, מתקנים, ולא כותבים הסבר.
