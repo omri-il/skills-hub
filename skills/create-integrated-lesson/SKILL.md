@@ -1,16 +1,16 @@
 ---
 name: create-integrated-lesson
-description: בונה ב-Canvas יישומון שיעור, דף שיעור אינטראקטיבי אחד בעברית, מהקוד המוכן שבסקיל, לשיעור של 45 דקות במתמטיקה או במדעים. השתמש תמיד כשמורה מבקש "יישומון שיעור", "יישומון לשיעור", "שיעור משולב", "מערך שיעור", "שיעור שלם", "הקניה, תרגול וסיכום", "תרגול עם בדיקה עצמית", "שאלת חקר" או "כרטיס יציאה" על נושא, למשל "תבנה לי יישומון שיעור לכיתה ט' על נפח ושטח פנים של חרוט". השתמש בסקיל הזה במקום ההמחשה החזותית המובנית. בדף יש לשוניות לשלבים, הקניה עם דוגמה פתורה צעד אחר צעד, יישומון חרוט שמסתובב ונפרס, תרגול שבודק את עצמו עם רמז ופתרון, שאלת חקר לזוגות, כרטיס יציאה ובדיקה למורה. לא לדף עבודה להדפסה (create-math-practice) ולא למצגת (create-lesson-slides).
+description: בונה ב-Canvas יישומון שיעור, דף שיעור אינטראקטיבי אחד בעברית, מהקוד המוכן שבסקיל, לשיעור של 45 דקות במתמטיקה או במדעים. השתמש תמיד כשמורה מבקש "יישומון שיעור", "יישומון לשיעור", "שיעור משולב", "מערך שיעור", "שיעור שלם", "הקניה, תרגול וסיכום", "תרגול עם בדיקה עצמית", "שאלת חקר" או "כרטיס יציאה" על נושא, למשל "תבנה לי יישומון שיעור לכיתה ט' על נפח ושטח פנים של חרוט". השתמש בסקיל הזה במקום ההמחשה החזותית המובנית. בדף יש לשוניות לשלבים, הקניה עם דוגמה פתורה צעד אחר צעד, יישומון חרוט שמסתובב ונפרס, תרגול שבודק את עצמו עם רמז ופתרון, שאלת חקר לזוגות, כרטיס יציאה, בדיקה למורה ולשונית "למורה" עם מערך השיעור, מה המורה עושה בכל שלב. לא לדף עבודה להדפסה (create-math-practice) ולא למצגת (create-lesson-slides).
 ---
 
 # דף שיעור משולב
 
-**התוצר הוא דף אחד ב-Canvas: כל השיעור בתוכו.** הקניה, יישומון (בחרוט), תרגול עם בדיקה עצמית, שאלת חקר לזוגות וכרטיס יציאה. כל שלב בלשונית משלו, עם זמן בדקות, וכפתור "לשלב הבא". המורה מקרין אותו בכיתה, והתלמידים פותחים אותו בטלפון. בצ'אט כותבים רק 3 שורות.
+**התוצר הוא דף אחד ב-Canvas: כל השיעור בתוכו.** הקניה, יישומון (בחרוט), תרגול עם בדיקה עצמית, שאלת חקר לזוגות וכרטיס יציאה. כל שלב בלשונית משלו, עם זמן בדקות, וכפתור "לשלב הבא". בלשונית האחרונה, "למורה", יש מערך השיעור: מה המורה עושה ושואל בכל שלב. המורה מקרין אותו בכיתה, והתלמידים פותחים אותו בטלפון. בצ'אט כותבים רק 3 שורות.
 
 **העבודה שלך קטנה: למלא את החלק `← למלא` בקוד. את כל השאר מעתיקים אות באות.** הקוד נבדק בדפדפן ובטלפון: בדיקה עצמית, רמז אחרי טעות, פתרון אחרי 2 טעויות, עברית ונוסחאות באותה שורה בסדר נכון, ויישומון חרוט שהנוסחאות שלו מתאימות לציור.
 
 **אסור:**
-- לכתוב מערך שיעור בצ'אט: טבלה של שלבים, שיעור כפול, 90 דקות, רשימת מטרות. הכול נכנס לדף.
+- לכתוב מערך שיעור בצ'אט: טבלה של שלבים, שיעור כפול, 90 דקות, רשימת מטרות. המערך נכנס ללשונית "למורה" בדף, דרך `TEXT.plan`.
 - `$`, LaTeX או נוסחה מעוצבת, בדף ובצ'אט. נוסחה כותבים בטקסט רגיל: `V = π·r²·h / 3`.
 - להפנות לכלי אחר: GeoGebra, Quizizz, Kahoot, דף עבודה להדפסה, דגמים מפלסטיק.
 - לכתוב דף או יישומון חדש במקום השלד, או לענות בהמחשה החזותית המובנית של Gemini.
@@ -45,6 +45,7 @@ description: בונה ב-Canvas יישומון שיעור, דף שיעור אי�
   - **שאלה בלי מספר:** `choices` עם 3 תשובות, ו-`ans` הוא המספר של הנכונה: 0, 1 או 2. בלי `unit`.
 - **`research` (10 דקות):** שאלת חקר לזוגות, בלי התשובה. שאלה טובה לא נפתרת בהצבה אחת בנוסחה: התלמידים משנים, משווים ומחפשים כלל. **`researchAnswer`:** התשובה, ורמז לזוג שנתקע. מוצגת רק ב"בדיקה למורה".
 - **`exit` (5 דקות):** 3 שאלות: חישוב, הבנה ("למה..."), ו"מה עוד לא ברור לי". לכל אחת `a`, התשובה למורה.
+- **`plan`, מערך השיעור למורה:** לכל שלב משפט אחד או 2: מה המורה עושה ואומר, ומה שואלים את הכיתה. `s1` הקניה, `s2` יישומון, `s3` תרגול, `s4` חקר, `s5` כרטיס יציאה. בלי תשובות: גם התלמידים רואים את הלשונית. בלי יישומון לא כותבים `s2`. הדף מוסיף לבד את הזמן ואת שאלת הפתיחה, הטעות הנפוצה ושאלת החקר.
 
 **עברית ונוסחאות:**
 - כל טקסט בעברית בתוך backticks.
@@ -53,7 +54,7 @@ description: בונה ב-Canvas יישומון שיעור, דף שיעור אי�
 
 ## מה כותבים בצ'אט: 3 שורות בלבד
 
-1. **מה נקבע:** נושא, כיתה, 45 דקות, ומה התלמיד יודע לעשות בסוף.
+1. **מה נקבע:** נושא, כיתה, 45 דקות, ומה התלמיד יודע לעשות בסוף. מערך השיעור בלשונית "למורה".
 2. **לפני הכיתה:** "ללחוץ על 'בדיקה למורה': לבדוק שיש ✓, לפתור שאלה אחת ביד ולהשוות, ולנסות את הדף בטלפון."
 3. **לשלוח לתלמידים:** "בחשבון של בית ספר אין קישור לשיתוף ב-Canvas. הסקיל sites-student-app מסביר איך שולחים דרך Google Sites. את כרטיס היציאה אפשר להדביק גם ב-Google Forms."
 
@@ -117,10 +118,13 @@ description: בונה ב-Canvas יישומון שיעור, דף שיעור אי�
   #score { font-weight: 600; }
   .research { background: linear-gradient(135deg, #f0fdfa, #eef4ff); border-radius: 12px; padding: 14px; font-size: 1.05em; }
   .steps { margin: 10px 0 0; padding-inline-start: 22px; } .steps li { margin: 4px 0; }
+  .pl { border-top: 1px solid #e1e7f2; padding: 10px 0 4px; } .pl h3 { margin: 0 0 4px; color: #1e3a8a; } .pl p { margin: 4px 0; } .pl .hint { margin: 2px 0; }
+  nav button.tch { flex: 0 0 auto; background: rgba(255,255,255,.08); border: 1px dashed rgba(255,255,255,.5); } nav button.tch.on { background: #eef2f8; }
   #exit li { margin: 10px 0; } #exit textarea { display: block; width: 100%; min-height: 64px; margin-top: 6px; font: inherit; border: 1px solid #b8c2d6; border-radius: 10px; padding: 8px; }
   .teacher { border: 2px dashed #b8c2d6; }
   bdi { display: inline-block; white-space: normal; } .nw { white-space: nowrap; } td { unicode-bidi: plaintext; } #teacher { overflow-x: auto; }
-  @media (max-width: 520px) { .wide tr:first-child { display: none; } .wide tr { display: grid; grid-template-columns: 1fr 1fr; } .wide tr + tr { border-top: 3px solid #b8c2d6; } .wide td { display: flex; justify-content: space-between; gap: 6px; unicode-bidi: normal; direction: rtl; } .wide td::before { content: attr(data-h); font-weight: 600; } .wide td:last-child { grid-column: span 2; } .qa { flex-direction: column; } .fig { width: 100%; max-width: 200px; align-self: center; } nav { gap: 3px; } nav button { flex: 1 1 0; min-width: 0; font-size: .78em; padding: 4px 2px; } nav button small { display: none; } }
+  @media (max-width: 760px) { nav { gap: 4px; } nav button { flex: 1 1 0; min-width: 0; padding: 4px 4px; } nav button.tch { flex: 0 0 auto; padding: 4px 8px; } }
+  @media (max-width: 520px) { .wide tr:first-child { display: none; } .wide tr { display: grid; grid-template-columns: 1fr 1fr; } .wide tr + tr { border-top: 3px solid #b8c2d6; } .wide td { display: flex; justify-content: space-between; gap: 6px; unicode-bidi: normal; direction: rtl; } .wide td::before { content: attr(data-h); font-weight: 600; } .wide td:last-child { grid-column: span 2; } .qa { flex-direction: column; } .fig { width: 100%; max-width: 200px; align-self: center; } nav { gap: 3px; } nav button { flex: 1 1 0; min-width: 0; font-size: .78em; padding: 4px 2px; } nav button.tch { flex: 0 0 auto; padding: 4px 6px; } nav button small { display: none; } }
 </style>
 </head>
 <body>
@@ -196,6 +200,15 @@ description: בונה ב-Canvas יישומון שיעור, דף שיעור אי�
       <div id="teacher" hidden></div>
     </div>
   </section>
+
+  <section class="stage" id="s0" hidden>
+    <div class="card">
+      <h2>מערך השיעור למורה</h2>
+      <p class="hint" id="planGoal"></p>
+      <div id="plan"></div>
+      <p class="mist">לפני הכיתה: ללחוץ על "בדיקה למורה" בכרטיס היציאה, לבדוק שיש ✓, לפתור שאלה אחת ביד ולנסות את הדף בטלפון.</p>
+    </div>
+  </section>
 </main>
 <script>
 // ===== 1. התוכן  ← למלא =====
@@ -232,6 +245,14 @@ const TEXT = {
     { q: `למה בנוסחת הנפח מחלקים ב-3?`, a: `כי 3 חרוטים ממלאים גליל עם אותו בסיס ואותו גובה` },
     { q: `מה עוד לא ברור לי בחרוט?`, a: `שאלה פתוחה. כדאי לקרוא לפני השיעור הבא` },
   ],
+  // מערך השיעור למורה: לכל שלב 1-2 משפטים, מה המורה עושה ומה שואלים. בלי תשובות. בלי יישומון: בלי s2
+  plan: {
+    s1: `שואלים את שאלת הפתיחה ומקבלים 2-3 ניחושים בלי לתקן. מסבירים את r, h ו-l על הלוח, ופותרים את הדוגמה צעד אחר צעד: לפני כל צעד שואלים "מה עושים עכשיו?".`,
+    s2: `מקרינים את היישומון. כל תלמיד בוחר ניחוש, ורק אז משנים את הרדיוס. שואלים: "למה הנפח גדל יותר מהרדיוס?". בסוף פורסים את החרוט ומראים שהמעטפת היא גזרה.`,
+    s3: `התלמידים פותרים לבד בטלפון. המורה עובר בין השולחנות ועוזר למי שקיבל רמז 2 פעמים. מי שסיים עוזר לשכן.`,
+    s4: `מחלקים לזוגות. דקה אחת לבד, ואז עובדים יחד ביישומון. זוג שנתקע מקבל את הרמז מ"בדיקה למורה". בסוף 2 זוגות מציגים את הכלל שמצאו.`,
+    s5: `כל תלמיד עונה לבד. אוספים את התשובות במחברת או בטופס, וקוראים את השאלה "מה עוד לא ברור לי" לפני השיעור הבא.`,
+  },
 };
 // התרגול: 4-6 שאלות, מהקל לקשה. שאלה עם מספר: ans הוא חישוב ב-JavaScript, לא מספר שחישבת בראש.
 // שאלה בלי מספר: choices: [3 תשובות], ו-ans הוא המספר של הנכונה (0, 1 או 2), בלי unit
@@ -441,10 +462,20 @@ function teacherTable() {
 }
 // השלבים והמעבר ביניהם
 const STAGES = [['s1', 'הקניה', 15], ['s2', 'יישומון', 0], ['s3', 'תרגול', 15], ['s4', 'חקר בזוגות', 10], ['s5', 'כרטיס יציאה', 5]].filter(s => APPLET || s[0] !== 's2');
-function go(id) { STAGES.forEach(([s]) => { el(s).hidden = s !== id; el('t_' + s).classList.toggle('on', s === id); }); scrollTo(0, 0); render(); }
+function go(id) { [...STAGES.map(s => s[0]), 's0'].forEach((s) => { el(s).hidden = s !== id; el('t_' + s).classList.toggle('on', s === id); }); scrollTo(0, 0); render(); }
 STAGES.forEach(([s, name, min], k) => { const b = document.createElement('button'); b.id = 't_' + s; b.innerHTML = `<b>${k + 1}</b>${name}` + (min ? ` <small>· ${min} דק'</small>` : ''); b.onclick = () => go(s); el('nav').appendChild(b);
   const sec = el(s), n = sec.querySelector('.n'); if (n) n.textContent = k + 1;
   if (k < STAGES.length - 1) { const nb = document.createElement('button'); nb.className = 'next'; nb.textContent = `לשלב הבא: ${STAGES[k + 1][1]} ←`; nb.onclick = () => go(STAGES[k + 1][0]); sec.appendChild(nb); } });
+// הלשונית למורה: מערך השיעור, מהשלבים ומ-TEXT.plan
+{ const b = document.createElement('button'); b.id = 't_s0'; b.className = 'tch'; b.innerHTML = '<b>למורה</b>מערך'; b.onclick = () => go('s0'); el('nav').appendChild(b);
+  const total = STAGES.reduce((s, x) => s + x[2], 0), plan = TEXT.plan || {};
+  mixed(el('planGoal'), `${total} דקות. ${TEXT.goal}`);
+  const auto = { s1: [`שאלת הפתיחה: ${TEXT.opening}`, TEXT.mistake], s2: [`שאלת הניחוש: ${TEXT.question}`], s3: [`${QUESTIONS.length} שאלות, מהקל לקשה.`], s4: [`שאלת החקר: ${TEXT.research}`], s5: [`${TEXT.exit.length} שאלות.`] };
+  STAGES.forEach(([s, name, min], k) => { const d = document.createElement('div'); d.className = 'pl';
+    const h = document.createElement('h3'); h.textContent = `${k + 1}. ${name}` + (min ? ` · ${min} דק'` : ' · בתוך ההקניה'); d.appendChild(h);
+    if (plan[s]) d.appendChild(mixed(document.createElement('p'), plan[s]));
+    (auto[s] || []).forEach((t) => { const p = mixed(document.createElement('p'), t); p.className = 'hint'; d.appendChild(p); });
+    el('plan').appendChild(d); }); }
 el('title').textContent = TEXT.title; el('grade').textContent = TEXT.grade || ''; mixed(el('goal'), TEXT.goal); mixed(el('research'), TEXT.research);
 mixed(el('opening'), TEXT.opening); mixed(el('exTitle'), TEXT.example.title); mixed(el('mistake'), TEXT.mistake);
 TEXT.teach.forEach((t) => el('teach').appendChild(mixed(document.createElement('p'), t)));
@@ -464,4 +495,4 @@ go('s1');
 
 ## לפני ששולחים
 
-בודקים 4 דברים: הקוד אחרי `← למלא` זהה לשלד; כל `ans` של מספר הוא חישוב ולא מספר מוכן; בצ'אט יש רק 3 השורות; ואין `$` בתשובה (חוץ מ-`${...}` בתוך הקוד). אם משהו חסר, מתקנים, ולא כותבים הסבר.
+בודקים 5 דברים: הקוד אחרי `← למלא` זהה לשלד; ב-`plan` יש משפט לכל שלב, בלי תשובות; כל `ans` של מספר הוא חישוב ולא מספר מוכן; בצ'אט יש רק 3 השורות; ואין `$` בתשובה (חוץ מ-`${...}` בתוך הקוד). אם משהו חסר, מתקנים, ולא כותבים הסבר.
