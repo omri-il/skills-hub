@@ -73,6 +73,7 @@
     - apps-script-lomda
     - apps-script-dashboard
     - apps-script-fix
+    - which-tool
 - id: school-leadership
   title: חבילה לצוות ההנהלה
   description: לישיבות, למשימות, להחלטות ולעדכונים לצוות.
