@@ -47,7 +47,7 @@ description: בונה ב-Canvas יישומון שיעור, דף שיעור אי�
     - גליל: `r`, `h`. פירמידה: `a` (צלע הבסיס), `h`, `s` (גובה הפאה הצדדית). מנסרה: `a` (צלע הבסיס), `h`.
   - **שאלה עם מספר:** `unit` (למשל `'cm³'`, `'°'`, `'m/s'`) ו-`ans`. **`ans` הוא חישוב ב-JavaScript מהנתונים שבשאלה**, למשל `Math.PI * 3 ** 2 * 4 / 3` או `Math.hypot(3, 4)`. לא מספר שחישבת בראש. הדף מקבל תשובה בהפרש של עד 1%, וגם `12π`.
   - **שאלה בלי מספר:** `choices` עם 3 תשובות, ו-`ans` הוא המספר של הנכונה: 0, 1 או 2. בלי `unit`.
-- **`research` (10 דקות):** שאלת חקר לזוגות, בלי התשובה. שאלה טובה לא נפתרת בהצבה אחת בנוסחה: התלמידים משנים, משווים ומחפשים כלל. **`researchAnswer`:** התשובה, ורמז לזוג שנתקע. מוצגת רק ב"בדיקה למורה".
+- **`research` (10 דקות):** שאלת חקר לזוגות, בלי התשובה. שאלה טובה לא נפתרת בהצבה אחת בנוסחה: התלמידים משנים, משווים ומחפשים כלל. כשיש יישומון, הזוג בודק את התשובה ביישומון: בשלב הזה המידות פתוחות גם בלי ניחוש. **`researchAnswer`:** התשובה, ורמז לזוג שנתקע. מוצגת רק ב"בדיקה למורה".
 - **`exit` (5 דקות):** 3 שאלות: חישוב, הבנה ("למה..."), ו"מה עוד לא ברור לי". לכל אחת `a`, התשובה למורה.
 
 **עברית ונוסחאות:**
@@ -105,6 +105,9 @@ description: בונה ב-Canvas יישומון שיעור, דף שיעור אי�
   label { display: block; margin-top: 8px; }
   input[type=range] { width: 100%; accent-color: #2563eb; }
   input:disabled { opacity: .4; }
+  .lock { display: block; width: 100%; text-align: start; background: #fff6dd; border-color: #f2b705; font-weight: 600; }
+  .intro { background: #f6f8fc; border-inline-start: 5px solid #0d9488; } .intro p { margin: 6px 0; } .intro ol { margin: 4px 0 0; padding-inline-start: 22px; } .intro li { margin: 3px 0; }
+  #toApplet, #backRes { margin-top: 10px; }
   .vals { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
   .val { background: #f1f5fb; border-radius: 10px; padding: 8px 10px; }
   .formula { font-family: ui-monospace, Consolas, monospace; direction: ltr; unicode-bidi: isolate; text-align: right; background: #f1f5fb; border-radius: 8px; padding: 4px 10px; margin: 4px 0; }
@@ -137,6 +140,11 @@ description: בונה ב-Canvas יישומון שיעור, דף שיעור אי�
 </header>
 <main>
   <section class="stage" id="s1">
+    <div class="card intro">
+      <strong>איך עובדים עם הדף</strong>
+      <p>הדף הזה לתלמידים. המורה מקרין אותו בכיתה, וכל תלמיד פותח אותו בטלפון או במחשב. עוברים על השלבים לפי הסדר, בלשוניות למעלה:</p>
+      <ol id="introSteps"></ol>
+    </div>
     <div class="card">
       <h2><span class="n">1</span>לומדים</h2>
       <p class="open" id="opening"></p>
@@ -160,6 +168,7 @@ description: בונה ב-Canvas יישומון שיעור, דף שיעור אי�
     <canvas id="cv"></canvas>
     <p class="hint">לגרור את הגוף כדי לסובב אותו.</p>
     <div class="card">
+      <button class="lock" id="lock">🔒 קודם לבחור ניחוש בשאלה למעלה. אחרי הניחוש אפשר לשנות את המידות.</button>
       <div id="sliders"></div>
       <label id="unfoldBox">פריסה: <bdi id="unfoldVal">0%</bdi>
         <input type="range" id="unfold" min="0" max="100" step="1" value="0" dir="ltr"></label>
@@ -170,6 +179,7 @@ description: בונה ב-Canvas יישומון שיעור, דף שיעור אי�
       <p id="afterText"></p>
       <p><strong>מה ראיתם? למה זה קרה?</strong></p>
     </div>
+    <button class="main" id="backRes" hidden>חזרה לשאלת החקר</button>
   </section>
 
   <section class="stage" id="s3" hidden>
@@ -186,7 +196,8 @@ description: בונה ב-Canvas יישומון שיעור, דף שיעור אי�
     <div class="card">
       <h2><span class="n" id="rN">4</span>שאלת חקר בזוגות</h2>
       <p class="research" id="research"></p>
-      <ol class="steps"><li>כל אחד חושב לבד דקה אחת.</li><li>משווים ובודקים יחד, בדף או ביישומון.</li><li>כותבים כלל אחד במשפט, ומסבירים למה הוא נכון.</li></ol>
+      <ol class="steps"><li>כל אחד חושב לבד דקה אחת.</li><li id="pairStep">עובדים בזוג על מכשיר אחד: משווים ובודקים יחד, בדף או במחברת.</li><li>כותבים כלל אחד במשפט, ומסבירים למה הוא נכון.</li></ol>
+      <button class="main" id="toApplet" hidden>לפתוח את היישומון ולבדוק</button>
     </div>
   </section>
 
@@ -324,14 +335,18 @@ function checks(p) {
   return { m, solid: F.reduce((s, f) => s + polyArea3D(f.pts.map(q => q.a)), 0), net, slices: v };
 }
 const near = (a, b) => Math.abs(a - b) <= 0.01 * Math.abs(a) + 1e-9;
+// המידות נפתחות אחרי ניחוש, או כשמגיעים לשאלת החקר
+const INPUTS = [];
+function unlock() { INPUTS.forEach(r => r.disabled = false); el('lock').hidden = true; }
 function buildApplet() {
   mixed(el('q'), TEXT.question);
   G.formulas.forEach((f) => { const d = document.createElement('div'); d.className = 'formula'; d.textContent = f; el('formulas').appendChild(d); });
   SLIDERS.forEach((sl) => { P[sl.id] = sl.value; });
-  const inputs = [];
+  const inputs = INPUTS;
+  el('lock').onclick = () => el('predict').scrollIntoView({ behavior: 'smooth' });
   TEXT.options.forEach((o, i) => { const b = document.createElement('button'); b.className = 'opt'; mixed(b, o);
     b.onclick = () => { guess = i; P0 = { ...P }; document.querySelectorAll('#opts .opt').forEach(x => x.classList.remove('chosen')); b.classList.add('chosen');
-      inputs.forEach(r => r.disabled = false); el('after').hidden = true; };
+      unlock(); el('after').hidden = true; };
     el('opts').appendChild(b); });
   SLIDERS.forEach((sl) => { const l = document.createElement('label'); const r = document.createElement('input');
     Object.assign(r, { type: 'range', min: sl.min, max: sl.max, step: sl.step, value: sl.value, disabled: true }); r.dir = 'ltr'; inputs.push(r);
@@ -456,7 +471,13 @@ function teacherTable() {
 }
 // השלבים והמעבר ביניהם
 const STAGES = [['s1', 'הקניה', 15], ['s2', 'יישומון', 0], ['s3', 'תרגול', 15], ['s4', 'חקר בזוגות', 10], ['s5', 'כרטיס יציאה', 5]].filter(s => APPLET || s[0] !== 's2');
-function go(id) { STAGES.forEach(([s]) => { el(s).hidden = s !== id; el('t_' + s).classList.toggle('on', s === id); }); scrollTo(0, 0); render(); }
+function go(id) { if (APPLET && id === 's4') unlock(); STAGES.forEach(([s]) => { el(s).hidden = s !== id; el('t_' + s).classList.toggle('on', s === id); }); scrollTo(0, 0); render(); }
+// פתיחה: מה יש בכל שלב
+const ABOUT = { s1: `לומדים את הנוסחאות ורואים דוגמה פתורה`, s2: `מנחשים, ואז משנים את הגוף ורואים מה קורה`, s3: `פותרים שאלות, והדף בודק מיד`, s4: `עובדים בזוג, על מכשיר אחד`, s5: `עונים לבד על 3 שאלות קצרות` };
+STAGES.forEach(([s, name, min]) => { const li = document.createElement('li'); li.append(Object.assign(document.createElement('b'), { textContent: name }), (min ? ` (${min} דקות)` : '') + ': ' + ABOUT[s]); el('introSteps').appendChild(li); });
+if (APPLET) { el('pairStep').textContent = `עובדים בזוג על מכשיר אחד: משנים את המידות ביישומון, משווים ובודקים יחד.`; el('toApplet').hidden = false; }
+el('toApplet').onclick = () => { el('backRes').hidden = false; go('s2'); };
+el('backRes').onclick = () => go('s4');
 STAGES.forEach(([s, name, min], k) => { const b = document.createElement('button'); b.id = 't_' + s; b.innerHTML = `<b>${k + 1}</b>${name}` + (min ? ` <small>· ${min} דק'</small>` : ''); b.onclick = () => go(s); el('nav').appendChild(b);
   const sec = el(s), n = sec.querySelector('.n'); if (n) n.textContent = k + 1;
   if (k < STAGES.length - 1) { const nb = document.createElement('button'); nb.className = 'next'; nb.textContent = `לשלב הבא: ${STAGES[k + 1][1]} ←`; nb.onclick = () => go(STAGES[k + 1][0]); sec.appendChild(nb); } });
