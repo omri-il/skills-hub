@@ -27,6 +27,7 @@ build.js                  writes dist/ (pages, zips, QR)
 assets/                   style.css, app.js (filters, copy button), fonts, favicon.svg
 deploy/                   nginx site, VPS update script, systemd timer
 .claude/commands/add-skill.md   the /add-skill command
+docs/apps-script-plan/    the Apps Script skills task: decisions.md (read it first) and test notes
 ```
 
 Adding a skill = a new folder in `skills/` and a push. Never touch `build.js` for that.
@@ -46,12 +47,13 @@ Adding a skill = a new folder in `skills/` and a push. Never touch `build.js` fo
 ## Developing a skill
 
 1. Draft or change the SKILL.md and show it to Omri.
-2. Claude can't run a skill in Omri's Gemini account: write a ready-to-paste test request, and Omri runs it and reports what happened.
-3. Record what really happened, with the date, in `tested` and `limitations`. `Gemini` goes under `platforms.tested` only after a real run.
+2. Test in the Gemini app first: Claude runs it in Omri's Chrome when the session has a browser (name the account and mode, e.g. school account, Hydrogen, a new chat per try), else writes a ready-to-paste request for Omri. An API run (skill-tests, Claude grades) is only for fix rounds; a skill tested only by API says "עוד לא נבדק באפליקציה של Gemini" and stays hidden.
+3. Record what really happened, with the date, in `tested` and `limitations`, failed runs and reverted versions too. `Gemini` goes under `platforms.tested` only after a real run.
 4. Bump `version` and `updated` in `meta.yaml`.
 5. `npm test && npm run build`, commit, and push to `main` only after Omri says so.
 
 Known Gemini behaviour (2026-11-07, Flash and Pro, recorded in those skills' `tested`): a request for a presentation made Gemini build its own Canvas deck and skip `create-lesson-slides` and `fix-slides-rtl`, even when the request named the skill.
+Gemini picks a skill from its description's first words: lead with the words a teacher types ("יישומון שיעור", "השתמש תמיד ..."). Without @ it picks the skill less often and the rate changes from day to day; a `uses` request that must build a page says "ב-Canvas", and `limitations` tells the teacher to write @ and choose the skill.
 
 ## meta.yaml
 
